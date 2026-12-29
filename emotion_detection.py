@@ -29,6 +29,9 @@ def emotion_detector(text_to_analyze):
         )
     except requests.exceptions.RequestException:
         return _empty_result()
+    if response.status_code == 400:
+        # The service rejects the request (e.g. empty text): return a safe empty result.
+        return _empty_result()
     if response.status_code != 200:
         return _empty_result()
     output = response.json()

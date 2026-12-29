@@ -16,6 +16,10 @@ def home():
 def emotion_detector_route():
     """Run emotion detection on the supplied text and render the result."""
     text_to_analyze = request.args.get('textToAnalyze', '')
+
+    if not text_to_analyze or not text_to_analyze.strip():
+        return "Invalid text! Please try again!"
+
     result = emotion_detector(text_to_analyze)
     if result['dominant_emotion'] is None:
         return "Invalid text! Please try again!"
