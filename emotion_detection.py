@@ -1,7 +1,8 @@
 """Emotion detection using the Watson NLP EmotionPredict service."""
 import requests
 
-URL = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
+URL = ('https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/'
+       'NlpService/EmotionPredict')
 HEADERS = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
 EMOTIONS = ('anger', 'disgust', 'fear', 'joy', 'sadness')
 
